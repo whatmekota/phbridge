@@ -1,0 +1,19 @@
+{
+  "name": "phbridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:public": "node build.mjs --public --minify",
+    "test": "node --import tsx --test test/params.test.ts test/access.test.ts test/ratelimit.test.ts test/events.test.ts test/webhooks.test.ts test/harness.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "description": "phbridge: an event bridge for playhound. Other programs drive it and hear what happens in it, over plain HTTP.",
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "phbridge",
+  "name": "Event bridge",
+  "version": "0.1.0",
+  "description": "Let other programs drive playhound and hear what happens in it, over plain HTTP: Streamer.bot, Home Assistant, Node-RED, game mods, scripts.",
+  "icon": "icon.svg",
+  "author": "whatmekota",
+  "main": "dist/index.js",
+  "api": 12,
+  "minPlayhound": "2.4.0",
+  "permissions": [
+    "serve",
+    "player",
+    "playback",
+    "library",
+    "session",
+    "device",
+    "network",
+    "heart"
+  ],
+  "category": "tools",
+  "keywords": [
+    "streamer.bot",
+    "home assistant",
+    "node-red",
+    "webhook",
+    "twitch",
+    "api",
+    "http",
+    "automation"
+  ]
+}

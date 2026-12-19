@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 60 60">
+  <!-- playhound plugin icon · phbridge (amber), in the family of brand/v2/make-plugin-icons.mjs: two arrows, in and out -->
+  <defs><linearGradient id="t" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" fill="url(#t)"/>
+  <path d="M-30 -30 H90 V90 H-30 Z M-20 -10.5 L1 -7.4 C26 -3.6 44 1 57 4.4 C59.6 5.2 61 6.6 61.8 9.4 C60.8 16 59.8 24 59 30 C58 37 57.2 42 56.8 46 C56.2 51.4 53.6 55.4 47.6 57.2 C36 59 20 59.6 -20 61 Z" fill-rule="evenodd" fill="#78350f" opacity="0.50"/>
+  <path d="M6.6 14.6 C7 10 10 7 15.6 6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+  <path d="M2 2 H62 V62 H2 Z M16.4 2 H47.6 C55.52 2 62 8.48 62 16.4 V47.6 C62 55.52 55.52 62 47.6 62 H16.4 C8.48 62 2 55.52 2 47.6 V16.4 C2 8.48 8.48 2 16.4 2Z" fill-rule="evenodd" fill="#78350f" opacity=".55"/>
+  <path d="M16.4 2 H47.6 C55.52 2 62 8.48 62 16.4 V47.6 C62 55.52 55.52 62 47.6 62 H16.4 C8.48 62 2 55.52 2 47.6 V16.4 C2 8.48 8.48 2 16.4 2Z" fill="none" stroke="#78350f" stroke-width="2.4" opacity=".55"/>
+    <path d="M13.5 24 H45.5 M37.6 15.8 L46.2 24 L37.6 32.2" fill="none" stroke="#2b1503" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.5 40.4 H18.5 M26.4 32.2 L17.8 40.4 L26.4 48.6" fill="none" stroke="#2b1503" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17.4 22.6 H25.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+    <path d="M38.6 39 H46.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".35"/>
+    <circle cx="52.6" cy="11.4" r="2.5" fill="#fff"/>
+    <circle cx="56.8" cy="16.4" r="1.5" fill="#fde68a"/>
+    <circle cx="11.6" cy="52.8" r="1.8" fill="#fde68a"/>
+</svg>
