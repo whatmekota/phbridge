@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-First version, for playhound 2.4.0 and newer (plugin API 12). Not published yet.
+First version, for playhound 2.4.0 and newer (plugin API 12).
 
 - **Calls in, over HTTP**, on the desktop app's network server (`/plugins/phbridge/`): the state, edges and intensity, playback and the library, and motion: strokes, positions, patterns, and pulses that go back to what was there before. GET with query parameters or POST with JSON or form fields; JSON answers with plain sentences for errors.
 - **Events out**: play, pause, resume, seek, ended, stop, edge, edge-end, finish, intensity (one a second at most), heart rate (every N seconds, off by default), panic and motion-stopped. To webhook URLs, with an optional secret header, one retry and a rest for a URL that keeps failing; and to `/events`, which a program long-polls.
