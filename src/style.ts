@@ -1,6 +1,6 @@
 /** The panel's look, on playhound's theme variables. Every class starts with phbridge- (plugin styles are global). */
 export const CSS = `
-.phbridge { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--text); font-size: 13px; line-height: 1.45; }
+.phbridge { display: flex; flex-direction: column; gap: 10px; padding: 12px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; color: var(--text); font-size: 13px; line-height: 1.45; }
 .phbridge h3 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, color-mix(in srgb, var(--text) 60%, transparent)); }
 .phbridge p { margin: 6px 0; }
 .phbridge-card { background: var(--bg-850, rgba(255,255,255,.03)); border: 1px solid var(--border); border-radius: var(--radius-md, 10px); padding: 12px; }

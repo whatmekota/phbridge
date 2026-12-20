@@ -6,9 +6,11 @@
 
 import type { Activate } from '../src/types.ts'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { after, before, describe, it } from 'node:test'
 import { fakeCtx } from './fakectx.ts'
+
+const VERSION = (JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8')) as { version: string }).version
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
@@ -40,7 +42,7 @@ for (const [name, path] of modules) {
       assert.deepEqual(f.status(), { text: 'Serving', tone: 'ok', detail: 'http://127.0.0.1:6969/plugins/phbridge/, this computer only' })
       assert.ok(f.did.includes('panel function'))
       const root = await f.call('/')
-      assert.deepEqual(root.json, { ok: true, app: 'playhound event bridge', version: '0.1.0', token: 'required' })
+      assert.deepEqual(root.json, { ok: true, app: 'playhound event bridge', version: VERSION, token: 'required' })
       const list = await f.call('/', auth())
       assert.ok(list.json.endpoints.some((e: { path: string }) => e.path === '/pulse'))
     })

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- **The panel scrolls.** It was cut off at the bottom of the drawer, so the examples, endpoints and recent calls below the fold couldn't be reached.
+
 ## 0.1.0
 
 First version, for playhound 2.4.0 and newer (plugin API 12).
