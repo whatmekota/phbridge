@@ -186,21 +186,51 @@ export function mountPanel(root: HTMLElement, m: PanelModel): () => void {
         list))
   }
 
-  function activityCard(s: PanelState): HTMLElement {
-    const card = h('div', 'phbridge-card', h('h3', null, 'Recent calls'))
-    if (!s.activity.length) {
-      card.append(h('p', 'phbridge-empty', 'None yet. Calls that change something, and any turned away, show here.'))
-      return card
+  // The recent calls keep their card and their list: a new call goes in at
+  // the top and the rest stay where they are, so the list keeps its scroll
+  // and a row being read doesn't jump.
+  const actEmpty = h('p', 'phbridge-empty', 'None yet. Calls that change something, and any turned away, show here.')
+  const actList = h('ul', 'phbridge-list')
+  const actCard = h('div', 'phbridge-card', h('h3', null, 'Recent calls'), actEmpty, actList)
+  const actRows = new Map<Activity, { el: HTMLElement, sig: string, time: HTMLElement, result: HTMLElement }>()
+  let actDrawn = false
+
+  function syncActivity(s: PanelState) {
+    const want = s.activity.slice(0, 40)
+    actEmpty.hidden = want.length > 0
+    actList.hidden = !want.length
+    const keep = new Set(want)
+    for (const [a, row] of actRows) {
+      if (!keep.has(a)) {
+        row.el.remove()
+        actRows.delete(a)
+      }
     }
-    const list = h('ul', 'phbridge-list')
-    for (const a of s.activity.slice(0, 40)) {
-      list.append(h('li', 'phbridge-item',
-        h('span', 'phbridge-time', time(a.at)),
-        h('span', null, h('span', 'phbridge-what', a.what), h('span', 'phbridge-muted', ` · ${a.from}`)),
-        h('span', `phbridge-result ${a.ok ? 'phbridge-muted' : 'phbridge-err'}`, `${a.ok ? '' : `${a.status}: `}${a.result}${a.count > 1 ? ` (×${a.count})` : ''}`)))
-    }
-    card.append(list)
-    return card
+    want.forEach((a, i) => {
+      let row = actRows.get(a)
+      if (!row) {
+        const t = h('span', 'phbridge-time')
+        const result = h('span', 'phbridge-result')
+        // What and who don't change for a row; the time and the count do.
+        const el = h('li', 'phbridge-item', t, h('span', null, h('span', 'phbridge-what', a.what), h('span', 'phbridge-muted', ` · ${a.from}`)), result)
+        // A call that lands while the panel is open is marked for a moment; the ones there on opening aren't.
+        if (actDrawn)
+          el.classList.add('phbridge-new')
+        row = { el, sig: '', time: t, result }
+        actRows.set(a, row)
+      }
+      const sig = `${a.at}|${a.status}|${a.ok}|${a.count}|${a.result}`
+      if (sig !== row.sig) {
+        row.sig = sig
+        row.time.textContent = time(a.at)
+        row.result.className = `phbridge-result ${a.ok ? 'phbridge-muted' : 'phbridge-err'}`
+        row.result.textContent = `${a.ok ? '' : `${a.status}: `}${a.result}${a.count > 1 ? ` (×${a.count})` : ''}`
+      }
+      const at = actList.children[i] ?? null
+      if (at !== row.el)
+        actList.insertBefore(row.el, at)
+    })
+    actDrawn = true
   }
 
   function hooksCard(s: PanelState): HTMLElement {
@@ -251,6 +281,7 @@ export function mountPanel(root: HTMLElement, m: PanelModel): () => void {
    */
   function draw() {
     const s = m.state()
+    syncActivity(s)
     const parts: [string, unknown, () => HTMLElement | null][] = [
       ['status', [s.serve, s.localOnly, s.callersToday], () => statusCard(s)],
       ['address', [s.serve.kind, s.local, s.lan, s.localOnly, s.portGuessed], () => addressCard(s)],
@@ -258,7 +289,7 @@ export function mountPanel(root: HTMLElement, m: PanelModel): () => void {
       ['allowed', s.areas, () => allowedCard(s)],
       ['examples', [s.serve.kind, s.local, s.lan[0], s.token], () => examplesCard(s)],
       ['api', s.areas, () => apiCard(s)],
-      ['activity', s.activity, () => activityCard(s)],
+      ['activity', 0, () => actCard],
       ['hooks', [s.hooks, s.urlProblems, testing, tested], () => hooksCard(s)],
     ]
     const els: HTMLElement[] = []
