@@ -14,6 +14,7 @@ import { mountPanel } from './panel'
 import { createRateLimiter } from './ratelimit'
 import { buildRoutes } from './routes'
 import { fields, readConfig } from './settings'
+import { withKit } from './kit'
 import { CSS } from './style'
 import { createPlayerWatch, edgeEnded } from './watch'
 import { createWebhooks, hookedEvents } from './webhooks'
@@ -44,7 +45,7 @@ export default function activate(ctx: PluginContext) {
   const pluginId = ctx.manifest.id
   const version = ctx.manifest.version
   const hasHeart = (ctx.manifest.permissions ?? []).includes('heart')
-  ctx.ui.style(CSS)
+  ctx.ui.style(withKit(CSS))
 
   let cfg: Config = readConfig(ctx.settings.all())
   const listeners = new Set<() => void>()

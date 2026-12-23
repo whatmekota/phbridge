@@ -5,6 +5,7 @@
 - **Keyboard focus shows** on buttons, links and the fold-out headings, and a button answers the pointer the way playhound's own do.
 - **Recent calls keeps its place.** A new call goes in at the top and the rest stay put, where the whole list was redrawn (and scrolled back) on every call. A call that lands while you look is marked for a moment.
 - **The endpoint list stacks** in the narrow drawer: the path, then what it does under it.
+- **Buttons are playhound's own.** They use the app's plugin kit, so they match the app's size, corners and focus ring and follow its theme; on a playhound older than the kit the plugin brings its own copy and looks the same.
 
 ## 0.1.1
 

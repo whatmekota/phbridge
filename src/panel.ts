@@ -61,7 +61,7 @@ function h(tag: string, cls?: string | null, ...kids: Kids): HTMLElement {
   return e
 }
 
-function button(text: string, onClick: () => void, cls = 'phbridge-btn'): HTMLButtonElement {
+function button(text: string, onClick: () => void, cls = 'ph-btn'): HTMLButtonElement {
   const b = h('button', cls, text) as HTMLButtonElement
   b.type = 'button'
   b.addEventListener('click', onClick)
@@ -137,7 +137,7 @@ export function mountPanel(root: HTMLElement, m: PanelModel): () => void {
       clearTimeout(sureTimer)
       renew.disabled = true
       void m.newToken().finally(draw)
-    }, 'phbridge-btn phbridge-danger')
+    }, 'ph-btn is-danger')
     return h('div', 'phbridge-card',
       h('h3', null, 'Token'),
       h('div', 'phbridge-row', h('div', 'phbridge-url phbridge-grow', shown), button(showToken ? 'Hide' : 'Show', () => {
