@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- **Keyboard focus shows** on buttons, links and the fold-out headings, and a button answers the pointer the way playhound's own do.
+- **Recent calls keeps its place.** A new call goes in at the top and the rest stay put, where the whole list was redrawn (and scrolled back) on every call. A call that lands while you look is marked for a moment.
+- **The endpoint list stacks** in the narrow drawer: the path, then what it does under it.
+
 ## 0.1.1
 
 - **The panel scrolls.** It was cut off at the bottom of the drawer, so the examples, endpoints and recent calls below the fold couldn't be reached.
