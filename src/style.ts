@@ -7,7 +7,10 @@ export const CSS = `
 .phbridge-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .phbridge-grow { flex: 1 1 auto; min-width: 0; }
 .phbridge-btn { height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-800, rgba(255,255,255,.06)); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; flex: none; }
-.phbridge-btn:hover:not(:disabled) { border-color: var(--accent); }
+.phbridge-btn:hover:not(:disabled) { background: var(--bg-700, rgba(255,255,255,.1)); border-color: var(--border-strong, var(--border)); }
+.phbridge-btn:active:not(:disabled) { background: var(--bg-800, rgba(255,255,255,.06)); }
+.phbridge :is(button, summary):focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft, color-mix(in srgb, var(--accent) 30%, transparent)); border-radius: 7px; }
+.phbridge-btn:focus-visible { border-color: var(--accent); }
 .phbridge-btn:disabled { opacity: .5; cursor: default; }
 .phbridge-danger:hover:not(:disabled) { border-color: var(--danger, #e5484d); color: var(--danger, #e5484d); }
 .phbridge-link { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
